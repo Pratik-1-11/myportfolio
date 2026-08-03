@@ -74,104 +74,111 @@
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;600;700&display=swap"
+        rel="stylesheet">
     <link rel="icon" type="image/x-icon" href="images/favicon.ico">
     <link rel="apple-touch-icon" href="images/favicon.png">
-    <meta name="theme-color" content="#2563eb">
+    <meta name="theme-color" content="#0a0f0d">
 </head>
 
 <body>
+    <a href="#main" class="skip-link">Skip to content</a>
+    <div class="scroll-progress" aria-hidden="true"></div>
+
+    <!-- Boot Screen -->
+    <div class="boot-screen" aria-hidden="true">
+        <div class="boot-window">
+            <p class="boot-title">$ pratik --portfolio</p>
+            <p class="boot-line" data-text="> loading modules ..."></p>
+            <p class="boot-line" data-text="> initializing ReactNative core"></p>
+            <p class="boot-line" data-text="> mounting node_modules .."></p>
+            <p class="boot-line" data-text="> ready."></p>
+            <div class="boot-progress">
+                <span>4 modules</span>
+                <b>compiled successfully</b>
+            </div>
+        </div>
+    </div>
+
     <!-- Navigation -->
     <nav class="navbar">
         <div class="container">
-            <a href="#home" class="logo">Pratik Devkota</a>
+            <div class="navbar-inner">
+                <a href="#home" class="logo">Pratik Devkota<span class="cursor-sym">_</span></a>
 
-            <!-- Hamburger Menu Button -->
-            <button class="hamburger" aria-label="Toggle menu" aria-expanded="false">
-                <span class="hamburger-box">
-                    <span class="hamburger-inner"></span>
-                </span>
-            </button>
+                <!-- Hamburger Menu Button -->
+                <button class="hamburger" aria-label="Toggle menu" aria-expanded="false">
+                    <span class="hamburger-box">
+                        <span class="hamburger-inner"></span>
+                    </span>
+                </button>
 
-            <!-- Navigation Links -->
-            <ul class="nav-links">
-                <li><a href="#home" class="nav-link">Home</a></li>
-                <li><a href="#about" class="nav-link">About</a></li>
-                <li><a href="#projects" class="nav-link">Projects</a></li>
-                <li><a href="#contact" class="nav-link">Contact</a></li>
-            </ul>
+                <!-- Navigation Links -->
+                <ul class="nav-links">
+                    <li><a href="#home" class="nav-link">Home</a></li>
+                    <li><a href="#about" class="nav-link">About</a></li>
+                    <li><a href="#skills" class="nav-link">Skills</a></li>
+                    <li><a href="#projects" class="nav-link">Projects</a></li>
+                    <li><a href="playground.html" class="nav-link">Playground</a></li>
+                    <li><a href="#contact" class="nav-link">Contact</a></li>
+                </ul>
+            </div>
         </div>
     </nav>
-    <main>
+
+    <main id="main">
         <!-- Hero Section -->
         <section id="home" class="hero">
             <div class="container">
-                <div class="hero-content" data-aos="fade-right">
-                    <h1>Hi, I'm <span class="highlight">Pratik Devkota</span></h1>
-                    <h2>React Native & Full-Stack Developer</h2>
-                    <p>I build exceptional digital experiences that make people's lives easier through clean, efficient
-                        code
-                        and intuitive design.</p>
-                    <div class="cta-buttons">
-                        <a href="Pratik_Devkota CV.pdf" class="cta-button" download="Pratik-Devkota-CV.pdf">
-                            <i class="fas fa-download"></i> Download CV
-                        </a>
-                        <a href="#contact" class="cta-button secondary">Contact Me</a>
+                <div class="hero-inner">
+                    <div class="hero-copy" data-reveal>
+                        <p class="hero-tagline">~/portfolio <span class="tag-dir">– React Native &amp; Full-Stack</span></p>
+                        <h1 class="hero-name">Hi, I'm <span class="accent">Pratik Devkota</span><span class="type-cursor">▍</span></h1>
+                        <p class="hero-role">React Native &amp; Full-Stack Developer</p>
+                        <p class="hero-bio">I build exceptional digital experiences that make people's lives easier through
+                            clean, efficient code and intuitive design.</p>
+                        <div class="cta-buttons">
+                            <a href="Pratik_Devkota CV.pdf" class="btn btn-primary" download="Pratik-Devkota-CV.pdf">
+                                <i class="fas fa-download"></i> Download CV
+                            </a>
+                            <a href="#contact" class="btn">Contact Me</a>
+                        </div>
+                        <div class="social-links">
+                            <a href="https://github.com/Pratik-1-11" target="_blank" rel="noopener noreferrer"
+                                aria-label="GitHub">
+                                <svg viewBox="0 0 24 24" aria-hidden="true">
+                                    <path d="M12 .5C5.65.5.5 5.65.5 12c0 5.08 3.29 9.39 7.86 10.91.58.11.79-.25.79-.55v-2.17c-3.2.7-3.87-1.36-3.87-1.36-.53-1.32-1.28-1.68-1.28-1.68-1.05-.72.08-.7.08-.7 1.16.08 1.77 1.19 1.77 1.19 1.03 1.77 2.7 1.26 3.36.96.1-.75.4-1.26.73-1.55-2.56-.29-5.25-1.28-5.25-5.7 0-1.26.45-2.29 1.19-3.1-.12-.29-.52-1.46.11-3.05 0 0 .97-.31 3.18 1.18a11.1 11.1 0 0 1 5.79 0c2.21-1.49 3.18-1.18 3.18-1.18.63 1.59.23 2.76.11 3.05.74.81 1.19 1.84 1.19 3.1 0 4.43-2.7 5.41-5.27 5.69.41.36.78 1.06.78 2.14v3.17c0 .3.21.66.8.55A11.51 11.51 0 0 0 23.5 12C23.5 5.65 18.35.5 12 .5z"/>
+                                </svg>
+                            </a>
+                            <a href="https://www.linkedin.com/in/pratik-devkota-09a559364/" target="_blank"
+                                rel="noopener noreferrer" aria-label="LinkedIn">
+                                <svg viewBox="0 0 24 24" aria-hidden="true">
+                                    <path d="M20.45 20.45h-3.55v-5.57c0-1.33-.03-3.04-1.85-3.04-1.86 0-2.14 1.45-2.14 2.94v5.67H9.35V9h3.41v1.56h.05c.48-.9 1.64-1.85 3.37-1.85 3.6 0 4.27 2.37 4.27 5.46v6.28zM5.34 7.43a2.06 2.06 0 1 1 0-4.12 2.06 2.06 0 0 1 0 4.12zM7.12 20.45H3.56V9h3.56v11.45z"/>
+                                </svg>
+                            </a>
+                            <a href="mailto:pratikdevkota05@gmail.com" aria-label="Email">
+                                <svg viewBox="0 0 24 24" aria-hidden="true">
+                                    <path d="M12 2 1 8v12a2 2 0 0 0 2 2h18a2 2 0 0 0 2-2V8l-11-6zm8 6.36-8 4.36-8-4.36V5l8 4.36L20 5v3.36z"/>
+                                </svg>
+                            </a>
+                        </div>
                     </div>
-                    <div class="social-links">
-                        <a href="https://github.com/Pratik-1-11" target="_blank" rel="noopener noreferrer"
-                            aria-label="GitHub">
-                            <i class="fab fa-github"></i>
-                        </a>
-                        <a href="https://www.linkedin.com/in/pratik-devkota-09a559364/" target="_blank"
-                            rel="noopener noreferrer" aria-label="LinkedIn">
-                            <i class="fab fa-linkedin-in"></i>
-                        </a>
-                        <a href="mailto:pratikdevkota05@gmail.com" aria-label="Email">
-                            <i class="fas fa-envelope"></i>
-                        </a>
-                    </div>
-                </div>
-                <div class="hero-image" data-aos="fade-left">
-                    <img src="images/hero.png" alt="Pratik Devkota - React Native Developer" class="hero-image"
-                        data-aos="fade-left" width="500" height="500" loading="eager">
-                </div>
-            </div>
-        </section>
 
-        <!-- About Section -->
-        <section id="about" class="section">
-            <div class="container">
-                <h2 class="section-title" data-aos="fade-up">About Me</h2>
-                <div class="about-content">
-                    <div class="about-text" data-aos="fade-right">
-                        <p>I am a passionate learner with a strong foundation in web and software development. I focus
-                            on
-                            building <a href="blog/clean-code-matters.html">efficient, scalable</a>, and user-friendly
-                            solutions across multiple platforms. My interests include software engineering, project
-                            management, and integrating modern technologies to create innovative applications that make
-                            a
-                            real-world impact.</p>
-                        <p>With a background in both Computer Information Systems and Civil Engineering, I bring a
-                            unique
-                            perspective to problem-solving and project execution. I'm passionate about blending
-                            engineering
-                            and technology for <a href="blog/full-stack-guide.html">real-world problem solving</a> and
-                            committed to continuous learning and self-improvement specializing in <a
-                                href="blog/react-native-performance.html">React Native development</a>.</p>
-                    </div>
-                    <div class="education" data-aos="fade-left">
-                        <h3>Education</h3>
-                        <div class="timeline">
-                            <div class="timeline-item">
-                                <h4>Bachelor in Computer Information Systems (BCIS)</h4>
-                                <p class="timeline-date">2022 – Present</p>
-                                <p>Pokhara University</p>
+                    <div class="hero-stage" data-reveal>
+                        <div class="terminal-window">
+                            <div class="term-bar">
+                                <span class="dot dot-r"></span>
+                                <span class="dot dot-y"></span>
+                                <span class="dot dot-g"></span>
+                                <span class="term-title">pratik — ~/portfolio</span>
                             </div>
-                            <div class="timeline-item">
-                                <h4>Diploma in Civil Engineering</h4>
-                                <p class="timeline-date">2018 – 2021</p>
-                                <p>CTEVT</p>
+                            <div class="term-body">
+                                <p class="prompt">npm run dev</p>
+                                <p class="prompt">ready in 42ms</p>
+                                <p class="term-caption"><span class="t-green">type</span> mobile apps · web apps</p>
+                                <p class="term-caption"><span class="t-green">build</span> <span class="t-cyan">React Native · Node.js · PHP</span></p>
+                                <p class="term-caption"><span class="t-green">whoami</span> pratik@devkota</p>
                             </div>
                         </div>
                     </div>
@@ -179,47 +186,108 @@
             </div>
         </section>
 
-        <!-- Skills Section -->
-        <section id="skills" class="section bg-light">
+        <!-- About Section -->
+        <section id="about" class="section">
             <div class="container">
-                <h2 class="section-title" data-aos="fade-up">Technical Skills</h2>
+                <div class="section-content">
+                    <h2 class="section-title" data-reveal>About Me</h2>
+                    <p class="section-sub" data-reveal>// whoami — pratik devkota</p>
+                </div>
+                <div class="about-grid">
+                    <div class="about-text" data-reveal>
+                        <p>I am a passionate learner with a strong foundation in web and software development. I focus on
+                            building <a href="blog/clean-code-matters.html"><strong>efficient, scalable</strong></a>, and
+                            user-friendly solutions across multiple platforms. My interests include software engineering,
+                            project management, and integrating modern technologies to create innovative applications that
+                            make a real-world impact.</p>
+                        <p>With a background in both Computer Information Systems and Civil Engineering, I bring a unique
+                            perspective to problem-solving and project execution. I'm passionate about blending engineering
+                            and technology for <a href="blog/full-stack-guide.html"><strong>real-world problem solving</strong></a>
+                            and committed to continuous learning and self-improvement specializing in
+                            <a href="blog/react-native-performance.html"><strong class="hl">React Native development</strong></a>.</p>
+                    </div>
+
+                    <aside class="side-card" data-reveal>
+                        <dl class="kv">
+                            <div>
+                                <dt>Status</dt>
+                                <dd class="ok">available for work</dd>
+                            </div>
+                            <div>
+                                <dt>Location</dt>
+                                <dd>Palungtar, Nepal</dd>
+                            </div>
+                            <div>
+                                <dt>Stack</dt>
+                                <dd>React Native · Node.js · PHP</dd>
+                            </div>
+                            <div>
+                                <dt>Email</dt>
+                                <dd>pratikdevkota05@gmail.com</dd>
+                            </div>
+                        </dl>
+
+                        <h3 class="timeline-title">Education</h3>
+                        <div class="timeline">
+                            <div class="timeline-item">
+                                <p class="timeline-date">2022 — Present</p>
+                                <p class="timeline-title">Bachelor in Computer Information Systems (BCIS)</p>
+                                <p class="timeline-desc">Pokhara University</p>
+                            </div>
+                            <div class="timeline-item">
+                                <p class="timeline-date">2018 – 2021</p>
+                                <p class="timeline-title">Diploma in Civil Engineering</p>
+                                <p class="timeline-desc">CTEVT</p>
+                            </div>
+                        </div>
+                    </aside>
+                </div>
+            </div>
+        </section>
+
+        <!-- Technical Skills Section -->
+        <section id="skills" class="section">
+            <div class="container">
+                <div class="section-content">
+                    <h2 class="section-title" data-reveal>Technical Skills</h2>
+                    <p class="section-sub" data-reveal>// tools i use to ship products</p>
+                </div>
                 <div class="skills-grid">
-                    <div class="skill-category" data-aos="fade-up" data-aos-delay="100">
-                        <h3><i class="fas fa-laptop-code"></i> Frontend</h3>
-                        <ul>
-                            <li>HTML & CSS</li>
-                            <li>Bootstrap & Tailwind</li>
-                            <li>JavaScript</li>
-                            <li>React</li>
-                            <li>Responsive Design</li>
-                        </ul>
+                    <div class="skill-module" data-reveal>
+                        <div class="skill-head">
+                            <h3 class="skill-name">Frontend</h3>
+                            <span class="skill-lang">html · css · js</span>
+                        </div>
+                        <p class="skill-desc">HTML &amp; CSS, Bootstrap &amp; Tailwind, JavaScript, React and responsive,
+                            accessible interfaces.</p>
+                        <div class="meter"><span class="meter-fill"></span></div>
                     </div>
-                    <div class="skill-category" data-aos="fade-up" data-aos-delay="200">
-                        <h3><i class="fas fa-server"></i> Backend & Mobile</h3>
-                        <ul>
-                            <li>PHP (Core)</li>
-                            <li>Node.js & Express</li>
-                            <li>SQL & MySQL</li>
-                            <li>React Native</li>
-                            <li>RESTful APIs</li>
-                        </ul>
+                    <div class="skill-module" data-reveal>
+                        <div class="skill-head">
+                            <h3 class="skill-name">Backend &amp; Mobile</h3>
+                            <span class="skill-lang">node · php · sql</span>
+                        </div>
+                        <p class="skill-desc">PHP (Core), Node.js &amp; Express, SQL &amp; MySQL, React Native and
+                            RESTful API design.</p>
+                        <div class="meter"><span class="meter-fill"></span></div>
                     </div>
-                    <div class="skill-category" data-aos="fade-up" data-aos-delay="300">
-                        <h3><i class="fas fa-code"></i> Programming</h3>
-                        <ul>
-                            <li>JavaScript</li>
-                            <li>Java</li>
-                            <li>PHP</li>
-                        </ul>
+                    <div class="skill-module" data-reveal>
+                        <div class="skill-head">
+                            <h3 class="skill-name">Programming</h3>
+                            <span class="skill-lang">js · java · php</span>
+                        </div>
+                        <p class="skill-desc">JavaScript, Java and PHP with a focus on clean, maintainable, efficient
+                            code.</p>
+                        <div class="meter"><span class="meter-fill"></span></div>
                     </div>
-                    <div class="skill-category" data-aos="fade-up" data-aos-delay="400">
-                        <h3><i class="fas fa-tools"></i> Additional Skills</h3>
-                        <ul>
-                            <li>Software Engineering</li>
-                            <li>Project Management</li>
-                            <li>Git & GitHub</li>
-                            <li>VS Code</li>
-                        </ul>
+                    <div class="skill-module" data-reveal>
+                        <div class="skill-head">
+                            <h3 class="skill-name">Tools &amp; Process</h3>
+                            <span class="skill-lang">git · agile</span>
+                        </div>
+                        <p class="skill-desc">Software engineering practices, project management, Git &amp; GitHub and
+                            VS Code workflows.</p>
+                        <div class="meter"><span class="meter-fill"></span></div>
                     </div>
                 </div>
             </div>
@@ -228,173 +296,202 @@
         <!-- Projects Section -->
         <section id="projects" class="section">
             <div class="container">
-                <h2 class="section-title" data-aos="fade-up">Featured Projects</h2>
+                <div class="section-content">
+                    <h2 class="section-title" data-reveal>Featured Projects</h2>
+                    <p class="section-sub" data-reveal>// things i've built</p>
+                </div>
                 <div class="projects-grid">
 
-                    <!-- Project 5 - Vishma POS -->
-                    <a href="projects/vishma.html" class="project-card-link">
-                        <div class="project-card" data-aos="fade-up" data-aos-delay="500">
-                            <div class="project-image">
-                                <img src="images/Vishma/Screenshot (9).png" alt="Vishma POS for Marts" loading="lazy">
+                    <!-- Project - Vishma POS -->
+                    <div class="project-card" data-reveal>
+                        <a href="projects/vishma.html" class="project-thumb" tabindex="-1" aria-hidden="true">
+                            <img src="images/Vishma/Screenshot (9).png" alt="Vishma POS for Marts" loading="lazy">
+                        </a>
+                        <div class="project-body">
+                            <div class="project-meta">
+                                <span class="project-badge">featured</span>
+                                <span class="project-year">retail · POS</span>
                             </div>
-                            <div class="project-content">
-                                <h3>Vishma POS</h3>
-                                <p class="project-tech">MongoDB, Express, React, Node.js</p>
-                                <p>A modern Point of Sale (POS) system designed for marts and retail stores in Nepal.
-                                    Features include sales management, inventory tracking, customer management, and
-                                    real-time reporting, providing a complete retail management solution.</p>
-                                <div class="project-links">
-                                    <span class="project-link">
-                                        <i class="fas fa-external-link-alt"></i> View Details
-                                    </span>
-                                </div>
+                            <h3 class="project-title"><a href="projects/vishma.html">Vishma POS</a></h3>
+                            <p class="project-desc">A modern Point of Sale (POS) system designed for marts and retail
+                                stores in Nepal. Features include sales management, inventory tracking, customer
+                                management, and real-time reporting.</p>
+                            <ul class="project-tags">
+                                <li>MongoDB</li>
+                                <li>Express</li>
+                                <li>React</li>
+                                <li>Node.js</li>
+                            </ul>
+                            <div class="project-links">
+                                <a href="projects/vishma.html">details</a>
                             </div>
                         </div>
-                    </a>
+                    </div>
+
                     <!-- Project 1 - Gym Management -->
-                    <a href="projects/gym-management.html" class="project-card-link">
-                        <div class="project-card" data-aos="fade-up" data-aos-delay="100">
-                            <div class="project-image">
-                                <img src="images/Gym/Screenshot (22).png" alt="Gym Management System" loading="lazy">
+                    <div class="project-card" data-reveal>
+                        <div class="project-thumb">
+                            <img src="images/Gym/Screenshot (22).png" alt="Gym Management System" loading="lazy">
+                        </div>
+                        <div class="project-body">
+                            <div class="project-meta">
+                                <span class="project-year">2026</span>
                             </div>
-                            <div class="project-content">
-                                <h3>Gym Management System</h3>
-                                <p class="project-tech">PHP, MySQL, JavaScript</p>
-                                <p>A comprehensive solution for managing gym memberships, classes, and personal training
-                                    sessions. Features include member tracking, attendance, payment processing, and
-                                    reporting tools for fitness businesses.</p>
-                                <div class="project-links">
-                                    <span class="project-link">
-                                        <i class="fas fa-external-link-alt"></i> View Details
-                                    </span>
-                                </div>
+                            <h3 class="project-title">Gym Management System</h3>
+                            <p class="project-desc">A comprehensive solution for managing gym memberships, classes, and
+                                personal training sessions — member tracking, attendance, payment processing, and
+                                reporting tools.</p>
+                            <ul class="project-tags">
+                                <li>PHP</li>
+                                <li>MySQL</li>
+                                <li>JavaScript</li>
+                            </ul>
+                            <div class="project-links">
+                                <a href="projects/gym-management.html">details</a>
                             </div>
                         </div>
-                    </a>
+                    </div>
 
                     <!-- Project 2 - Sahara Disaster Management -->
-                    <a href="projects/sahara-disaster.html" class="project-card-link">
-                        <div class="project-card" data-aos="fade-up" data-aos-delay="200">
-                            <div class="project-image">
-                                <img src="images/Sahara/a.png" alt="Sahara Disaster Management" loading="lazy">
+                    <div class="project-card" data-reveal>
+                        <div class="project-thumb">
+                            <img src="images/Sahara/a.png" alt="Sahara Disaster Management" loading="lazy">
+                        </div>
+                        <div class="project-body">
+                            <div class="project-meta">
+                                <span class="project-year">2024</span>
                             </div>
-                            <div class="project-content">
-                                <h3>Sahara Disaster Management</h3>
-                                <p class="project-tech">PHP, MySQL, JavaScript</p>
-                                <p>A comprehensive solution for disaster management and emergency response. Features
-                                    include
-                                    real-time incident reporting, resource allocation, and coordination tools for
-                                    emergency
-                                    responders and relief organizations.</p>
-                                <div class="project-links">
-                                    <span class="project-link">
-                                        <i class="fas fa-external-link-alt"></i> View Details
-                                    </span>
-                                </div>
+                            <h3 class="project-title">Sahara Disaster Management</h3>
+                            <p class="project-desc">A disaster management and emergency response platform with real-time
+                                incident reporting, resource allocation, and coordination tools for emergency responders
+                                and relief organizations.</p>
+                            <ul class="project-tags">
+                                <li>PHP</li>
+                                <li>MySQL</li>
+                                <li>JavaScript</li>
+                            </ul>
+                            <div class="project-links">
+                                <a href="projects/sahara-disaster.html">details</a>
                             </div>
                         </div>
-                    </a>
+                    </div>
 
                     <!-- Project 3 - Jhandi Burja Game -->
-                    <a href="projects/jhandiBurja.html" class="project-card-link">
-                        <div class="project-card" data-aos="fade-up" data-aos-delay="300">
-                            <div class="project-image">
-                                <img src="images/Jhandi Burja/Screenshot (20).png" alt="Jhandi Burja Game"
-                                    loading="lazy">
+                    <div class="project-card" data-reveal>
+                        <div class="project-thumb">
+                            <img src="images/Jhandi Burja/Screenshot (20).png" alt="Jhandi Burja Game" loading="lazy">
+                        </div>
+                        <div class="project-body">
+                            <div class="project-meta">
+                                <span class="project-year">2023</span>
                             </div>
-                            <div class="project-content">
-                                <h3>Jhandi Burja Game</h3>
-                                <p class="project-tech">HTML, CSS, JavaScript</p>
-                                <p>Developed an interactive online version of Nepal's traditional dice game. Implemented
-                                    betting and winnings logic with responsive design for mobile devices, bringing the
-                                    classic game to the digital world.</p>
-                                <div class="project-links">
-                                    <span class="project-link">
-                                        <i class="fas fa-external-link-alt"></i> View Details
-                                    </span>
-                                </div>
+                            <h3 class="project-title">Jhandi Burja Game</h3>
+                            <p class="project-desc">An interactive online version of Nepal's traditional dice game with
+                                betting and winnings logic, designed responsively for mobile devices.</p>
+                            <ul class="project-tags">
+                                <li>HTML</li>
+                                <li>CSS</li>
+                                <li>JavaScript</li>
+                            </ul>
+                            <div class="project-links">
+                                <a href="projects/jhandiBurja.html">details</a>
                             </div>
                         </div>
-                    </a>
+                    </div>
 
                     <!-- Project 4 - Book Ecommerce -->
-                    <a href="projects/book.html" class="project-card-link">
-                        <div class="project-card" data-aos="fade-up" data-aos-delay="400">
-                            <div class="project-image">
-                                <img src="images/Book/Screenshot (27).png" alt="Book Ecommerce Site" loading="lazy">
+                    <div class="project-card" data-reveal>
+                        <div class="project-thumb">
+                            <img src="images/Book/Screenshot (27).png" alt="Book Ecommerce Site" loading="lazy">
+                        </div>
+                        <div class="project-body">
+                            <div class="project-meta">
+                                <span class="project-year">2023</span>
                             </div>
-                            <div class="project-content">
-                                <h3>Book Ecommerce Site</h3>
-                                <p class="project-tech">PHP, MySQL, React</p>
-                                <p>Built a fully functional book store with search, cart, and checkout features.
-                                    Integrated
-                                    backend APIs for inventory and order management, creating a seamless shopping
-                                    experience
-                                    for book lovers.</p>
-                                <div class="project-links">
-                                    <span class="project-link">
-                                        <i class="fas fa-external-link-alt"></i> View Details
-                                    </span>
-                                </div>
+                            <h3 class="project-title">Book Ecommerce Site</h3>
+                            <p class="project-desc">A fully functional book store with search, cart, and checkout
+                                features, integrated with backend APIs for inventory and order management.</p>
+                            <ul class="project-tags">
+                                <li>PHP</li>
+                                <li>MySQL</li>
+                                <li>React</li>
+                            </ul>
+                            <div class="project-links">
+                                <a href="projects/book.html">details</a>
                             </div>
                         </div>
-                    </a>
-
+                    </div>
 
                 </div>
-                <div class="text-center" data-aos="fade-up" data-aos-delay="500">
-                    <a href="https://github.com/Pratik-i-11?tab=repositories" class="cta-button" target="_blank"
+                <div class="text-center" data-reveal>
+                    <a href="https://github.com/Pratik-1-11?tab=repositories" class="btn btn-primary" target="_blank"
                         rel="noopener noreferrer">View All Projects</a>
                 </div>
             </div>
         </section>
 
         <!-- Contact Section -->
-        <section id="contact" class="section bg-light">
+        <section id="contact" class="section">
             <div class="container">
-                <h2 class="section-title" data-aos="fade-up">Get In Touch</h2>
-                <div class="contact-container">
-                    <div class="contact-info" data-aos="fade-right">
-                        <h3>Let's Work Together</h3>
-                        <p>I'm currently looking for new opportunities. Whether you have a question or just want to say
-                            hi,
-                            I'll get back to you as soon as possible!</p>
-                        <div class="contact-details">
-                            <div class="contact-item">
-                                <i class="fas fa-envelope"></i>
+                <div class="section-content">
+                    <h2 class="section-title" data-reveal>Get In Touch</h2>
+                    <p class="section-lead" data-reveal>I'm currently looking for new opportunities. Whether you have a
+                        question or just want to say hi, I'll get back to you as soon as possible!</p>
+                </div>
+                <div class="contact-grid">
+                    <form id="contact-form" class="term-form" method="post"
+                        action="https://formspree.io/f/xwvkqkww" data-reveal>
+                        <div class="field">
+                            <label for="name">Name</label>
+                            <input type="text" id="name" name="name" placeholder="Jane Doe" required>
+                        </div>
+                        <div class="field">
+                            <label for="email">Email</label>
+                            <input type="email" id="email" name="email" placeholder="jane@example.com" required>
+                        </div>
+                        <div class="field">
+                            <label for="subject">Subject</label>
+                            <input type="text" id="subject" name="subject" placeholder="Let's work together" required>
+                        </div>
+                        <div class="field">
+                            <label for="message">Message</label>
+                            <textarea id="message" name="message" rows="5"
+                                placeholder="Tell me about your project..." required></textarea>
+                        </div>
+                        <button type="submit" class="btn btn-primary submit-btn">Send Message</button>
+                        <p class="form-msg" role="status" aria-live="polite"></p>
+                    </form>
+
+                    <aside class="contact-side" data-reveal>
+                        <h3 class="footer-heading">Direct</h3>
+                        <ul class="contact-info">
+                            <li>
+                                <span class="ci">
+                                    <svg viewBox="0 0 24 24" aria-hidden="true">
+                                        <path d="M12 2 2 8v12a2 2 0 0 0 2 2h16a2 2 0 0 0 2-2V8l-10-6zm8 6.36-8 4.36-8-4.36V5l8 4.36L20 5v3.36z"/>
+                                    </svg>
+                                </span>
                                 <a href="mailto:pratikdevkota05@gmail.com">pratikdevkota05@gmail.com</a>
-                            </div>
-                            <div class="contact-item">
-                                <i class="fab fa-github"></i>
+                            </li>
+                            <li>
+                                <span class="ci">
+                                    <svg viewBox="0 0 24 24" aria-hidden="true">
+                                        <path d="M12 .5C5.65.5.5 5.65.5 12c0 5.08 3.29 9.39 7.86 10.91.58.11.79-.25.79-.55v-2.17c-3.2.7-3.87-1.36-3.87-1.36-.53-1.32-1.28-1.68-1.28-1.68-1.05-.72.08-.7.08-.7 1.16.08 1.77 1.19 1.77 1.19 1.03 1.77 2.7 1.26 3.36.96.1-.75.4-1.26.73-1.29 2.56-.29 5.25-1.28 5.25-5.7 0-1.26.45-2.29 1.19-3.1-.12-.29-.52-1.46.11-3.05 0 0 .97-.31 3.18 1.18a11.1 11.1 0 0 1 5.79 0c2.21-1.49 3.18-1.18 3.18-1.18.63 1.59.23 2.76.11 3.05.74.81 1.19 1.84 1.19 3.1 0 4.43-2.7 5.41-5.27 5.69.41.36.78 1.06.78 2.14v3.17c0 .3.21.66.8.55A11.51 11.51 0 0 0 23.5 12C23.5 5.65 18.35.5 12 .5z"/>
+                                    </svg>
+                                </span>
                                 <a href="https://github.com/Pratik-1-11" target="_blank"
                                     rel="noopener noreferrer">github.com/Pratik-i-11</a>
-                            </div>
-                            <div class="contact-item">
-                                <i class="fas fa-map-marker-alt"></i>
+                            </li>
+                            <li>
+                                <span class="ci">
+                                    <svg viewBox="0 0 24 24" aria-hidden="true">
+                                        <path d="M12 2C8 2 4.5 5.5 4.5 9.5c0 5.3 6.2 11.5 7 12.2.3.3.7.3 1 0 .8-.7 7-6.9 7-12.2C19.5 5.5 16 2 12 2zm0 11.3a3.3 3.3 0 1 1 0-6.6c1.8 0 3.3 1.5 3.3 3.3s-1.5 3.3-3.3 3.3z"/>
+                                    </svg>
+                                </span>
                                 <span>Nepal</span>
-                            </div>
-                        </div>
-                    </div>
-                    <form id="contact-form" class="contact-form" data-aos="fade-left" method="post"
-                        action="https://formspree.io/f/xwvkqkww">
-                        <div class="form-group">
-                            <label for="name">Name</label>
-                            <input type="text" id="name" name="name" required>
-                        </div>
-                        <div class="form-group">
-                            <label for="email">Email</label>
-                            <input type="email" id="email" name="email" required>
-                        </div>
-                        <div class="form-group">
-                            <label for="subject">Subject</label>
-                            <input type="text" id="subject" name="subject" required>
-                        </div>
-                        <div class="form-group">
-                            <label for="message">Message</label>
-                            <textarea id="message" name="message" rows="5" required></textarea>
-                        </div>
-                        <button type="submit" class="cta-button">Send Message</button>
-                    </form>
+                            </li>
+                        </ul>
+                    </aside>
                 </div>
             </div>
         </section>
@@ -404,68 +501,64 @@
     <footer class="footer">
         <div class="container">
             <div class="footer-content">
-                <div class="footer-section">
-                    <h3 class="footer-heading">Pratik Devkota</h3>
-                    <p class="footer-about">Full-Stack Developer creating efficient, scalable, and user-friendly
-                        applications.</p>
+                <div>
+                    <p class="footer-brand">Pratik Devkota<span>_</span></p>
+                    <div class="footer-about">
+                        <p>Full-Stack Developer creating efficient, scalable, and user-friendly applications.</p>
+                    </div>
                     <div class="social-links">
                         <a href="https://github.com/Pratik-1-11" target="_blank" rel="noopener noreferrer"
                             aria-label="GitHub" title="GitHub">
-                            <i class="fab fa-github"></i>
-
+                            <svg viewBox="0 0 24 24" aria-hidden="true">
+                                <path d="M12 .5C5.65.5.5 5.65.5 12c0 5.08 3.29 9.39 7.86 10.91.58.11.79-.25.79-.55v-2.17c-3.2.7-3.87-1.36-3.87-1.36-.53-1.32-1.28-1.68-1.28-1.68-1.05-.72.08-.7.08-.7 1.16.08 1.77 1.19 1.77 1.19 1.03 1.77 2.7 1.26 3.36.96.1-.75.4-1.26.73-1.29 2.56-.29 5.25-1.28 5.25-5.7 0-1.26.45-2.29 1.19-3.1-.12-.29-.52-1.46.11-3.05 0 0 .97-.31 3.18 1.18a11.1 11.1 0 0 1 5.79 0c2.21-1.49 3.18-1.18 3.18-1.18.63 1.59.23 2.76.11 3.05.74.81 1.19 1.84 1.19 3.1 0 4.43-2.7 5.41-5.27 5.69.41.36.78 1.06.78 2.14v3.17c0 .3.21.66.8.55A11.51 11.51 0 0 0 23.5 12C23.5 5.65 18.35.5 12 .5z"/>
+                            </svg>
                         </a>
                         <a href="https://www.linkedin.com/in/pratik-devkota-09a559364/" target="_blank"
                             rel="noopener noreferrer" aria-label="LinkedIn" title="LinkedIn">
-                            <i class="fab fa-linkedin-in"></i>
-
+                            <svg viewBox="0 0 24 24" aria-hidden="true">
+                                <path d="M20.45 20.45h-3.55v-5.57c0-1.33-.03-3.04-1.85-3.04-1.86 0-2.14 1.45-2.14 2.94v5.67H9.35V9h3.41v1.56h.05c.48-.9 1.64-1.85 3.37-1.85 3.6 0 4.27 2.37 4.27 5.46v6.28zM5.34 7.43a2.06 2.06 0 1 1 0-4.12 2.06 2.06 0 0 1 0 4.12zM7.12 20.45H3.56V9h3.56v11.45z"/>
+                            </svg>
                         </a>
                         <a href="mailto:pratikdevkota05@gmail.com" aria-label="Email" title="Email">
-                            <i class="fas fa-envelope"></i>
-
+                            <svg viewBox="0 0 24 24" aria-hidden="true">
+                                <path d="M12 2 2 8v12a2 2 0 0 0 2 2h16a2 2 0 0 0 2-2V8l-10-6zm8 6.36-8 4.36-8-4.36V5l8 4.36L20 5v3.36z"/>
+                            </svg>
                         </a>
                     </div>
                 </div>
 
-                <div class="footer-section">
+                <div>
                     <h3 class="footer-heading">Quick Links</h3>
                     <ul class="footer-links">
-                        <li><a href="#home"><i class="fas fa-chevron-right"></i> Home</a></li>
-                        <li><a href="#about"><i class="fas fa-chevron-right"></i> About</a></li>
-                        <li><a href="#projects"><i class="fas fa-chevron-right"></i> Projects</a></li>
-                        <li><a href="#contact"><i class="fas fa-chevron-right"></i> Contact</a></li>
+                        <li><a href="#home">Home</a></li>
+                        <li><a href="#about">About</a></li>
+                        <li><a href="#skills">Skills</a></li>
+                        <li><a href="#projects">Projects</a></li>
+                        <li><a href="playground.html">Playground</a></li>
+                        <li><a href="#contact">Contact</a></li>
                     </ul>
                 </div>
 
-                <div class="footer-section">
+                <div>
                     <h3 class="footer-heading">Get In Touch</h3>
-                    <ul class="contact-info">
-                        <li>
-                            <i class="fas fa-envelope"></i>
-                            <div>
-                                <a href="mailto:pratikdevkota05@gmail.com">pratikdevkota05@gmail.com</a>
-                            </div>
-                        </li>
-                        <li>
-                            <i class="fas fa-map-marker-alt"></i>
-                            <div>
-                                <span>Kathmandu, Nepal</span>
-                            </div>
-                        </li>
+                    <ul class="footer-links">
+                        <li><a href="mailto:pratikdevkota05@gmail.com">Email me</a></li>
+                        <li><a href="https://github.com/Pratik-1-11" target="_blank"
+                                rel="noopener noreferrer">GitHub</a></li>
+                        <li><a href="https://www.linkedin.com/in/pratik-devkota-09a559364/" target="_blank"
+                                rel="noopener noreferrer">LinkedIn</a></li>
                     </ul>
                 </div>
             </div>
 
             <div class="footer-bottom">
-                <p>&copy; 2026 Pratik Devkota. All rights reserved.</p>
-                <div class="footer-legal">
-                    <a href="#privacy">Privacy Policy</a>
-                    <span>•</span>
-                    <a href="#terms">Terms of Service</a>
+                <div class="footer-bottom-inner">
+                    <p class="footer-legal">&copy; 2026 Pratik Devkota. All rights reserved.</p>
+                    <p class="footer-status">status: <span class="ok">● available for work</span></p>
                 </div>
             </div>
         </div>
     </footer>
-
 
     <!-- Theme Toggle Button -->
     <button class="theme-toggle" aria-label="Toggle dark mode">
@@ -483,14 +576,6 @@
     </div>
 
     <script src="js/script.js"></script>
-    <script src="https://unpkg.com/aos@next/dist/aos.js"></script>
-    <script>
-        AOS.init({
-            duration: 800,
-            easing: 'ease-in-out',
-            once: true
-        });
-    </script>
 </body>
 
 </html>

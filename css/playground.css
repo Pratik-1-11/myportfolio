@@ -1,0 +1,278 @@
+/* ============================================================
+   Playground page — terminal + snake
+   Extends css/style.css tokens; theme-aware in both modes.
+   ============================================================ */
+
+/* Hero */
+.pg-hero {
+    position: relative;
+    padding: calc(var(--navbar-h) + 4.5rem) 0 2.5rem;
+}
+
+.pg-hero .hero-tagline {
+    margin-bottom: 0.9rem;
+}
+
+.pg-title {
+    font-size: clamp(2.2rem, 5vw, 3.2rem);
+    margin-bottom: 0.75rem;
+}
+
+.pg-sub {
+    color: var(--muted);
+    max-width: 58ch;
+    line-height: 1.7;
+}
+
+.pg-sub code {
+    font-family: var(--mono);
+    font-size: 0.85em;
+    color: var(--accent-strong);
+    background: var(--accent-soft);
+    padding: 0.1em 0.4em;
+    border-radius: 4px;
+}
+
+/* Sections */
+.pg-section {
+    padding-block: 2.5rem;
+}
+
+/* Terminal */
+.terminal .term-body {
+    max-height: 340px;
+    overflow-y: auto;
+    padding: 1rem 1.15rem;
+    scrollbar-width: thin;
+    scrollbar-color: var(--border-strong) transparent;
+}
+
+.term-line {
+    font-family: var(--mono);
+    font-size: 0.85rem;
+    line-height: 1.65;
+    color: var(--text);
+    white-space: pre-wrap;
+    word-break: break-word;
+}
+
+.term-line.t-accent {
+    color: var(--accent-strong);
+}
+
+.term-line.t-green {
+    color: var(--ok);
+}
+
+.term-line.t-cyan {
+    color: var(--accent-2);
+}
+
+.term-line.t-faint {
+    color: var(--faint);
+}
+
+.term-line.t-muted {
+    color: var(--muted);
+}
+
+.term-line.t-out {
+    margin-bottom: 0.4rem;
+}
+
+.term-line.t-cmd::before {
+    content: '$ ';
+    color: var(--accent-strong);
+}
+
+.term-line.t-in {
+    color: var(--muted);
+}
+
+.term-input-row {
+    display: flex;
+    align-items: center;
+    gap: 0.55rem;
+    padding: 0.7rem 1.15rem;
+    border-top: 1px solid var(--border);
+    background: var(--surface-2);
+}
+
+.term-prompt {
+    font-family: var(--mono);
+    font-size: 0.85rem;
+    color: var(--accent-strong);
+    white-space: nowrap;
+}
+
+.term-input {
+    flex: 1;
+    min-width: 0;
+    font-family: var(--mono);
+    font-size: 0.85rem;
+    color: var(--text);
+    background: transparent;
+    border: none;
+    outline: none;
+    padding: 0;
+    caret-color: var(--accent-strong);
+}
+
+.pg-hint {
+    font-family: var(--mono);
+    font-size: 0.78rem;
+    color: var(--faint);
+    margin-top: 0.9rem;
+}
+
+.pg-hint i {
+    color: var(--accent-2);
+    margin-right: 0.35rem;
+}
+
+/* Snake */
+.game-head {
+    display: flex;
+    align-items: baseline;
+    justify-content: space-between;
+    gap: 1rem;
+    flex-wrap: wrap;
+    margin-bottom: 1.1rem;
+}
+
+.game-title {
+    font-size: clamp(1.4rem, 3vw, 1.8rem);
+    margin: 0;
+}
+
+.game-stats {
+    display: flex;
+    gap: 1.25rem;
+    flex-wrap: wrap;
+}
+
+.game-stats .stat {
+    font-family: var(--mono);
+    font-size: 0.78rem;
+    color: var(--faint);
+}
+
+.game-stats .stat b {
+    color: var(--text);
+    font-weight: 600;
+    margin-left: 0.25rem;
+}
+
+.game-stats .stat b.ok {
+    color: var(--ok);
+}
+
+.game-wrap {
+    position: relative;
+    display: inline-block;
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: var(--radius);
+    padding: 0.5rem;
+    box-shadow: var(--shadow);
+    width: 100%;
+    max-width: 640px;
+}
+
+#snake-canvas {
+    display: block;
+    width: 100%;
+    height: auto;
+    border-radius: var(--radius-sm);
+    background: var(--bg);
+    outline: none;
+}
+
+#snake-canvas:focus-visible {
+    box-shadow: 0 0 0 3px var(--accent-soft);
+}
+
+.game-over {
+    position: absolute;
+    inset: 0.5rem;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: 0.8rem;
+    background: color-mix(in srgb, var(--bg) 82%, transparent);
+    backdrop-filter: blur(4px);
+    border-radius: var(--radius-sm);
+    text-align: center;
+}
+
+.game-over[hidden] {
+    display: none;
+}
+
+.go-title {
+    font-family: var(--mono);
+    font-size: 1.5rem;
+    color: var(--accent-strong);
+    margin: 0;
+}
+
+.go-score {
+    font-family: var(--mono);
+    font-size: 0.9rem;
+    color: var(--muted);
+    margin: 0 0 0.3rem;
+}
+
+/* Tap pad (touch) */
+.tap-pad {
+    display: none;
+    grid-template-columns: repeat(3, 4rem);
+    gap: 0.5rem;
+    justify-content: center;
+    margin-top: 1.25rem;
+}
+
+.tap-pad .tap-row {
+    display: contents;
+}
+
+.tap-btn {
+    width: 4rem;
+    height: 3rem;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 0.9rem;
+    color: var(--text);
+    background: var(--surface-2);
+    border: 1px solid var(--border);
+    border-radius: var(--radius-sm);
+    cursor: pointer;
+    user-select: none;
+    -webkit-tap-highlight-color: transparent;
+    transition: color var(--transition), border-color var(--transition), background var(--transition);
+}
+
+.tap-btn:active {
+    color: var(--accent-strong);
+    border-color: var(--accent);
+    background: var(--accent-soft);
+}
+
+@media (pointer: coarse) {
+    .tap-pad {
+        display: grid;
+    }
+}
+
+@media (max-width: 640px) {
+    .pg-hero {
+        padding-top: calc(var(--navbar-h) + 3rem);
+    }
+
+    .game-head {
+        flex-direction: column;
+        gap: 0.5rem;
+    }
+}

@@ -1,273 +1,253 @@
-// DOM Elements
-const themeToggle = document.querySelector('.theme-toggle');
-const backToTopBtn = document.querySelector('.back-to-top');
-const hamburger = document.querySelector('.hamburger');
-const navLinks = document.querySelector('.nav-links');
-const navItems = document.querySelectorAll('.nav-links a');
-const form = document.querySelector('.contact-form form');
-const sections = document.querySelectorAll('section');
-const projectLinks = document.querySelectorAll('.project-link');
+(function () {
+    'use strict';
 
-// Check for saved theme preference or use system preference
-const savedTheme = localStorage.getItem('theme') ||
-    (window.matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light');
-document.documentElement.setAttribute('data-theme', savedTheme);
+    var doc = document;
+    var root = doc.documentElement;
 
-// Theme Toggle
-if (themeToggle) {
-    themeToggle.addEventListener('click', () => {
-        const currentTheme = document.documentElement.getAttribute('data-theme');
-        const newTheme = currentTheme === 'dark' ? 'light' : 'dark';
-        document.documentElement.setAttribute('data-theme', newTheme);
-        localStorage.setItem('theme', newTheme);
-        updateThemeIcon(newTheme);
-    });
-}
+    root.classList.add('js-anim');
 
-// Update theme icon based on current theme
-function updateThemeIcon(theme) {
-    if (!themeToggle) return;
-    const icon = themeToggle.querySelector('i');
-    if (!icon) return;
-
-    icon.className = theme === 'dark' ? 'fas fa-sun' : 'fas fa-moon';
-}
-
-// Initialize theme icon on page load
-updateThemeIcon(savedTheme);
-
-// Mobile Menu Toggle
-if (hamburger) {
-    hamburger.addEventListener('click', () => {
-        // Toggle menu visibility
-        hamburger.classList.toggle('active');
-        navLinks.classList.toggle('active');
-
-        // Toggle body scroll
-        document.body.classList.toggle('menu-open');
-
-        // Update aria-expanded attribute
-        const isExpanded = hamburger.getAttribute('aria-expanded') === 'true';
-        hamburger.setAttribute('aria-expanded', !isExpanded);
-    });
-}
-
-// Close menu when clicking on a nav link
-navItems.forEach(link => {
-    link.addEventListener('click', () => {
-        if (hamburger && window.innerWidth <= 768) {
-            hamburger.classList.remove('active');
-            navLinks.classList.remove('active');
-            document.body.classList.remove('menu-open');
-            hamburger.setAttribute('aria-expanded', 'false');
-        }
-    });
-});
-
-// Close menu when clicking outside
-if (navLinks) {
-    document.addEventListener('click', (e) => {
-        const isClickInside = navLinks.contains(e.target) || (hamburger && hamburger.contains(e.target));
-        if (!isClickInside && navLinks.classList.contains('active')) {
-            hamburger.classList.remove('active');
-            navLinks.classList.remove('active');
-            document.body.style.overflow = ''; // Re-enable scrolling
-        }
-    });
-}
-
-// Smooth scrolling for anchor links
-// Smooth scrolling is handled by CSS (html { scroll-behavior: smooth; })
-// The scroll-padding-top property in CSS handles the navbar offset.
-
-// Show/hide back to top button
-window.addEventListener('scroll', () => {
-    if (window.pageYOffset > 300) {
-        backToTopBtn.classList.add('visible');
-    } else {
-        backToTopBtn.classList.remove('visible');
+    function $(sel, ctx) {
+        return (ctx || doc).querySelector(sel);
     }
 
-    // Update active navigation link
-    let current = '';
-    sections.forEach(section => {
-        const sectionTop = section.offsetTop;
-        const sectionHeight = section.clientHeight;
+    function $$(sel, ctx) {
+        return Array.prototype.slice.call((ctx || doc).querySelectorAll(sel));
+    }
 
-        if (pageYOffset >= sectionTop - 200) {
-            current = `#${section.getAttribute('id')}`;
-        }
-    });
+    var prefersReducedMotion = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
 
-    navItems.forEach(link => {
-        link.classList.remove('active');
-        if (link.getAttribute('href') === current) {
-            link.classList.add('active');
-        }
-    });
-});
+    function hasTouch() {
+        return window.matchMedia && window.matchMedia('(pointer: coarse)').matches;
+    }
 
-// Back to top button
-backToTopBtn.addEventListener('click', () => {
-    window.scrollTo({
-        top: 0,
-        behavior: 'smooth'
-    });
-});
+    var themeToggle = $('.theme-toggle');
+    var backToTopBtn = $('.back-to-top');
+    var hamburger = $('.hamburger');
+    var navLinks = $('.nav-links');
+    var navItems = $$('.nav-links a');
+    var navbar = $('.navbar');
+    var progressBar = $('.scroll-progress');
+    var sections = $$('main section[id], .hero[id], .blog-post, .subpage-header');
 
-// Form submission
-if (form) {
-    form.addEventListener('submit', async (e) => {
-        e.preventDefault();
+    var savedTheme = localStorage.getItem('theme') ||
+        (window.matchMedia && window.matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light');
+    root.setAttribute('data-theme', savedTheme);
 
-        const formData = new FormData(form);
-        const submitBtn = form.querySelector('button[type="submit"]');
-        const originalBtnText = submitBtn.textContent;
+    function updateThemeIcon(theme) {
+        if (!themeToggle) return;
+        var icon = themeToggle.querySelector('i');
+        if (icon) icon.className = theme === 'dark' ? 'fas fa-sun' : 'fas fa-moon';
+    }
 
-        try {
-            // Disable button and show loading state
-            submitBtn.disabled = true;
-            submitBtn.innerHTML = '<i class="fas fa-spinner fa-spin"></i> Sending...';
+    updateThemeIcon(savedTheme);
 
-            // In a real application, you would send the form data to a server here
-            // For now, we'll simulate a network request
-            await new Promise(resolve => setTimeout(resolve, 1500));
-
-            // Show success message
-            const successMessage = document.createElement('div');
-            successMessage.className = 'success-message';
-            successMessage.textContent = 'Thank you! Your message has been sent successfully.';
-            successMessage.style.color = '#10b981';
-            successMessage.style.marginTop = '1.5rem';
-            successMessage.style.fontWeight = '500';
-
-            // Remove any existing messages
-            const existingMessage = form.querySelector('.success-message, .error-message');
-            if (existingMessage) {
-                existingMessage.remove();
-            }
-
-            form.appendChild(successMessage);
-            form.reset();
-
-        } catch (error) {
-            // Show error message
-            const errorMessage = document.createElement('div');
-            errorMessage.className = 'error-message';
-            errorMessage.textContent = 'Oops! Something went wrong. Please try again.';
-            errorMessage.style.color = '#ef4444';
-            errorMessage.style.marginTop = '1.5rem';
-            errorMessage.style.fontWeight = '500';
-
-            // Remove any existing messages
-            const existingMessage = form.querySelector('.success-message, .error-message');
-            if (existingMessage) {
-                existingMessage.remove();
-            }
-
-            form.appendChild(errorMessage);
-        } finally {
-            // Re-enable button and restore original text
-            submitBtn.disabled = false;
-            submitBtn.textContent = originalBtnText;
-
-            // Remove message after 5 seconds
-            setTimeout(() => {
-                const message = form.querySelector('.success-message, .error-message');
-                if (message) {
-                    message.style.transition = 'opacity 0.5s ease';
-                    message.style.opacity = '0';
-                    setTimeout(() => message.remove(), 500);
-                }
-            }, 5000);
-        }
-    });
-}
-
-// Intersection Observer for scroll animations
-const observerOptions = {
-    threshold: 0.1,
-    rootMargin: '0px 0px -50px 0px'
-};
-
-const observer = new IntersectionObserver((entries, observer) => {
-    entries.forEach(entry => {
-        if (entry.isIntersecting) {
-            entry.target.classList.add('aos-animate');
-            observer.unobserve(entry.target);
-        }
-    });
-}, observerOptions);
-
-// Observe all elements with data-aos attribute
-document.querySelectorAll('[data-aos]').forEach(element => {
-    observer.observe(element);
-});
-
-// Project links - prevent default if href is '#'
-projectLinks.forEach(link => {
-    if (link.getAttribute('href') === '#') {
-        link.addEventListener('click', (e) => {
-            e.preventDefault();
-            // You can add a modal or other interaction here
-            console.log('Project link clicked:', link.textContent);
+    if (themeToggle) {
+        themeToggle.addEventListener('click', function () {
+            var current = root.getAttribute('data-theme');
+            var next = current === 'dark' ? 'light' : 'dark';
+            root.setAttribute('data-theme', next);
+            localStorage.setItem('theme', next);
+            updateThemeIcon(next);
         });
     }
-});
 
-// Initialize tooltips if using any
-function initTooltips() {
-    const tooltipElements = document.querySelectorAll('[data-tooltip]');
-
-    tooltipElements.forEach(el => {
-        const tooltip = document.createElement('div');
-        tooltip.className = 'tooltip';
-        tooltip.textContent = el.getAttribute('data-tooltip');
-        document.body.appendChild(tooltip);
-
-        const showTooltip = (e) => {
-            tooltip.style.display = 'block';
-            updateTooltipPosition(e);
-        };
-
-        const hideTooltip = () => {
-            tooltip.style.display = 'none';
-        };
-
-        const updateTooltipPosition = (e) => {
-            const x = e.clientX;
-            const y = e.clientY;
-            tooltip.style.left = `${x + 10}px`;
-            tooltip.style.top = `${y + 10}px`;
-        };
-
-        el.addEventListener('mouseenter', showTooltip);
-        el.addEventListener('mousemove', updateTooltipPosition);
-        el.addEventListener('mouseleave', hideTooltip);
-    });
-}
-
-// Call initTooltips if you have elements with data-tooltip attribute
-// initTooltips();
-
-// Add animation class to hero content for initial load
-document.addEventListener('DOMContentLoaded', () => {
-    const heroContent = document.querySelector('.hero-content');
-    if (heroContent) {
-        heroContent.classList.add('fade-in-up');
+    function closeMenu() {
+        if (!hamburger || !navLinks) return;
+        hamburger.classList.remove('active');
+        navLinks.classList.remove('active');
+        doc.body.classList.remove('menu-open');
+        hamburger.setAttribute('aria-expanded', 'false');
     }
 
-    // Add animation delay to hero buttons
-    const heroButtons = document.querySelector('.cta-buttons');
-    if (heroButtons) {
-        heroButtons.style.animationDelay = '0.3s';
-    }
-});
+    if (hamburger && navLinks) {
+        hamburger.addEventListener('click', function () {
+            var expanded = hamburger.getAttribute('aria-expanded') === 'true';
+            hamburger.classList.toggle('active');
+            navLinks.classList.toggle('active');
+            doc.body.classList.toggle('menu-open');
+            hamburger.setAttribute('aria-expanded', String(!expanded));
+        });
 
-// Handle external links (open in new tab)
-document.querySelectorAll('a[href^="http"]').forEach(link => {
-    if (link.hostname !== window.location.hostname) {
-        link.setAttribute('target', '_blank');
-        link.setAttribute('rel', 'noopener noreferrer');
+        navItems.forEach(function (link) {
+            link.addEventListener('click', function () {
+                if (window.innerWidth <= 768) closeMenu();
+            });
+        });
+
+        doc.addEventListener('click', function (e) {
+            if (navLinks.classList.contains('active') &&
+                !navLinks.contains(e.target) &&
+                !(hamburger && hamburger.contains(e.target))) {
+                closeMenu();
+            }
+        });
+
+        doc.addEventListener('keydown', function (e) {
+            if (e.key === 'Escape' && navLinks.classList.contains('active')) closeMenu();
+        });
     }
-});
+
+    function onScroll() {
+        var y = window.scrollY || root.scrollTop || 0;
+
+        if (navbar) navbar.classList.toggle('scrolled', y > 10);
+
+        if (backToTopBtn) backToTopBtn.classList.toggle('visible', y > 400);
+
+        if (progressBar) {
+            var max = doc.documentElement.scrollHeight - window.innerHeight;
+            root.style.setProperty('--scroll', String(max > 0 ? Math.min(y / max, 1) : 0));
+        }
+
+        if (!sections.length || !navItems.length) return;
+        var current = '';
+        for (var i = 0; i < sections.length; i++) {
+            var s = sections[i];
+            if (!s.id) continue;
+            if (y >= s.offsetTop - 220) current = '#' + s.id;
+        }
+        navItems.forEach(function (link) {
+            link.classList.toggle('active', link.getAttribute('href') === current);
+        });
+    }
+
+    window.addEventListener('scroll', onScroll, { passive: true });
+    onScroll();
+
+    if (backToTopBtn) {
+        backToTopBtn.addEventListener('click', function () {
+            window.scrollTo({ top: 0, behavior: prefersReducedMotion ? 'auto' : 'smooth' });
+        });
+    }
+
+    function initReveal() {
+        var targets = $$('[data-reveal], [data-aos]');
+        if (!targets.length) return;
+
+        if (!('IntersectionObserver' in window)) {
+            targets.forEach(function (el) { el.classList.add('revealed'); });
+            return;
+        }
+
+        var observer = new IntersectionObserver(function (entries) {
+            entries.forEach(function (entry) {
+                if (entry.isIntersecting) {
+                    entry.target.classList.add('revealed');
+                    observer.unobserve(entry.target);
+                }
+            });
+        }, { threshold: 0.08, rootMargin: '0px 0px -40px 0px' });
+
+        targets.forEach(function (el) { observer.observe(el); });
+    }
+
+    function initTilt() {
+        if (prefersReducedMotion || hasTouch()) return;
+        var cards = $$('.project-card, .skill-module, .blog-card');
+        cards.forEach(function (card) {
+            card.addEventListener('mousemove', function (e) {
+                var r = card.getBoundingClientRect();
+                var px = (e.clientX - r.left) / r.width - 0.5;
+                var py = (e.clientY - r.top) / r.height - 0.5;
+                requestAnimationFrame(function () {
+                    card.style.transform = 'perspective(900px) rotateY(' + (px * 6).toFixed(2) + 'deg) rotateX(' + (-py * 6).toFixed(2) + 'deg) translateY(-3px)';
+                });
+            });
+            card.addEventListener('mouseleave', function () {
+                requestAnimationFrame(function () { card.style.transform = ''; });
+            });
+        });
+    }
+
+    function initBoot() {
+        var screen = $('.boot-screen');
+        if (!screen) return;
+
+        var lines = $$('.boot-line', screen);
+        var duration = prefersReducedMotion ? 250 : 1650;
+
+        if (prefersReducedMotion || !lines.length) {
+            finish();
+            return;
+        }
+
+        var shown = 0;
+        lines.forEach(function (line, idx) {
+            var text = line.getAttribute('data-text') || '';
+            setTimeout(function () {
+                line.textContent = text;
+                shown++;
+                if (shown === lines.length) setTimeout(finish, 320);
+            }, (idx / lines.length) * duration);
+        });
+
+        function finish() {
+            screen.classList.add('hidden');
+            setTimeout(function () {
+                if (screen.parentNode) screen.parentNode.removeChild(screen);
+            }, 400);
+        }
+    }
+
+    function initForm() {
+        var form = $('#contact-form');
+        if (!form) return;
+
+        form.addEventListener('submit', function (e) {
+            e.preventDefault();
+
+            var msg = form.querySelector('.form-msg');
+            var btn = form.querySelector('button[type="submit"]');
+            var original = btn ? btn.textContent : '';
+
+            if (msg) { msg.classList.remove('success', 'error'); msg.textContent = ''; }
+            if (btn) { btn.disabled = true; btn.textContent = 'sending …'; }
+
+            function showMsg(kind, text) {
+                if (!msg) return;
+                msg.classList.add(kind);
+                msg.textContent = text;
+            }
+
+            fetch(form.getAttribute('action') || '', {
+                method: 'POST',
+                body: new FormData(form),
+                headers: { 'Accept': 'application/json' }
+            }).then(function (res) {
+                if (res.ok) {
+                    showMsg('success', '✓ message delivered');
+                    form.reset();
+                } else {
+                    showMsg('error', '✗ failed to send — try again');
+                }
+            }).catch(function () {
+                showMsg('error', '✗ network error — try again');
+            }).finally(function () {
+                if (btn) { btn.disabled = false; btn.textContent = original; }
+            });
+        });
+    }
+
+    function initExternal() {
+        $$('a[href^="http"]').forEach(function (link) {
+            if (link.hostname && link.hostname !== window.location.hostname) {
+                link.setAttribute('target', '_blank');
+                link.setAttribute('rel', 'noopener noreferrer');
+            }
+        });
+    }
+
+    function boot() {
+        initReveal();
+        initBoot();
+        initForm();
+        initTilt();
+        initExternal();
+    }
+
+    if (doc.readyState === 'loading') {
+        doc.addEventListener('DOMContentLoaded', boot);
+    } else {
+        boot();
+    }
+})();

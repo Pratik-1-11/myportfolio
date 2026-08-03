@@ -1,0 +1,243 @@
+<!DOCTYPE html>
+<html lang="en" dir="ltr">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+    <meta name="description"
+        content="Interactive playground by Pratik Devkota - a terminal emulator and classic Snake game built with vanilla JavaScript.">
+    <meta name="keywords"
+        content="Terminal Playground, Snake Game JavaScript, Interactive Demo, Pratik Devkota, Web Games">
+    <meta name="author" content="Pratik Devkota">
+    <meta name="theme-color" content="#0a0f0d">
+
+    <link rel="canonical" href="https://devkotapratik.com.np/playground.html">
+
+    <!-- Open Graph / Facebook -->
+    <meta property="og:type" content="website">
+    <meta property="og:url" content="https://devkotapratik.com.np/playground.html">
+    <meta property="og:title" content="Playground | Pratik Devkota">
+    <meta property="og:description"
+        content="Interactive terminal emulator and Snake game by Pratik Devkota.">
+    <meta property="og:image" content="https://devkotapratik.com.np/images/hero.png">
+
+    <!-- Twitter -->
+    <meta name="twitter:card" content="summary_large_image">
+    <meta name="twitter:title" content="Playground | Pratik Devkota">
+    <meta name="twitter:description"
+        content="Interactive terminal emulator and Snake game by Pratik Devkota.">
+    <meta name="twitter:image" content="https://devkotapratik.com.np/images/hero.png">
+
+    <!-- Structured Data (JSON-LD) -->
+    <script type="application/ld+json">
+    {
+      "@context": "https://schema.org",
+      "@type": "WebApplication",
+      "name": "Pratik Devkota Playground",
+      "url": "https://devkotapratik.com.np/playground.html",
+      "applicationCategory": "EntertainmentApplication",
+      "operatingSystem": "Web",
+      "author": {
+        "@type": "Person",
+        "name": "Pratik Devkota"
+      },
+      "description": "Interactive terminal emulator and Snake game built with vanilla JavaScript."
+    }
+    </script>
+
+    <title>Playground - Pratik Devkota</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="css/style.css">
+    <link rel="stylesheet" href="css/playground.css">
+    <link rel="icon" type="image/x-icon" href="images/favicon.ico">
+</head>
+
+<body>
+    <a href="#main" class="skip-link">Skip to content</a>
+    <div class="scroll-progress" aria-hidden="true"></div>
+
+    <!-- Boot Screen -->
+    <div class="boot-screen" aria-hidden="true">
+        <div class="boot-window">
+            <p class="boot-title">$ pratik --portfolio</p>
+            <p class="boot-line" data-text="> loading modules ..."></p>
+            <p class="boot-line" data-text="> initializing playground .."></p>
+            <p class="boot-line" data-text="> spawning terminal session"></p>
+            <p class="boot-line" data-text="> ready."></p>
+            <div class="boot-progress">
+                <span>4 modules</span>
+                <b>compiled successfully</b>
+            </div>
+        </div>
+    </div>
+
+    <!-- Navigation -->
+    <nav class="navbar">
+        <div class="container">
+            <div class="navbar-inner">
+                <a href="index.html" class="logo">Pratik Devkota<span class="cursor-sym">_</span></a>
+
+                <!-- Hamburger Menu Button -->
+                <button class="hamburger" aria-label="Toggle menu" aria-expanded="false">
+                    <span class="hamburger-box">
+                        <span class="hamburger-inner"></span>
+                    </span>
+                </button>
+
+                <!-- Navigation Links -->
+                <ul class="nav-links">
+                    <li><a href="index.html#home" class="nav-link">Home</a></li>
+                    <li><a href="index.html#about" class="nav-link">About</a></li>
+                    <li><a href="index.html#projects" class="nav-link">Projects</a></li>
+                    <li><a href="playground.html" class="nav-link">Playground</a></li>
+                    <li><a href="index.html#contact" class="nav-link">Contact</a></li>
+                </ul>
+            </div>
+        </div>
+    </nav>
+
+    <main id="main">
+        <!-- Playground Hero -->
+        <section class="pg-hero">
+            <div class="container">
+                <p class="hero-tagline">~/playground <span class="tag-dir">– interactive demos</span></p>
+                <h1 class="pg-title">Playground<span class="cursor-sym">_</span></h1>
+                <p class="pg-sub">Small interactive experiments, terminal tricks, and a classic Snake game.
+                    Type <code>help</code> below to get started.</p>
+            </div>
+        </section>
+
+        <!-- Terminal -->
+        <section class="pg-section" aria-label="Terminal">
+            <div class="container">
+                <div class="terminal-window terminal" id="terminal" role="log" aria-live="polite">
+                    <div class="term-bar">
+                        <span class="dot dot-r" aria-hidden="true"></span>
+                        <span class="dot dot-y" aria-hidden="true"></span>
+                        <span class="dot dot-g" aria-hidden="true"></span>
+                        <span class="term-title">pratik@devkota: ~</span>
+                    </div>
+                    <div class="term-body" id="term-output"></div>
+                    <div class="term-input-row">
+                        <span class="term-prompt">pratik@devkota:~$</span>
+                        <input type="text" id="term-input" class="term-input" autocomplete="off" autocapitalize="off"
+                            spellcheck="false" aria-label="Terminal input">
+                    </div>
+                </div>
+                <p class="pg-hint"><i class="fas fa-keyboard"></i> Try: help, whoami, about, skills, projects, snake, theme</p>
+            </div>
+        </section>
+
+        <!-- Snake Game -->
+        <section class="pg-section" id="snake" aria-label="Snake game">
+            <div class="container">
+                <div class="game-head">
+                    <h2 class="game-title">Snake<span class="cursor-sym">_</span></h2>
+                    <div class="game-stats">
+                        <span class="stat">score <b id="score">0</b></span>
+                        <span class="stat">best <b id="high-score">0</b></span>
+                        <span class="stat">status <b id="game-status" class="ok">ready</b></span>
+                    </div>
+                </div>
+                <div class="game-wrap">
+                    <canvas id="snake-canvas" width="528" height="336" tabindex="0"
+                        aria-label="Snake game board. Use arrow keys or WASD to move."></canvas>
+                    <div class="game-over" id="game-over" hidden>
+                        <p class="go-title">Game Over</p>
+                        <p class="go-score">score: <b id="final-score">0</b></p>
+                        <button class="btn btn-primary" id="restart-btn">Play Again</button>
+                    </div>
+                </div>
+                <div class="tap-pad" aria-label="Touch controls">
+                    <button class="tap-btn" data-dir="up" aria-label="Move up"><i class="fas fa-chevron-up"></i></button>
+                    <div class="tap-row">
+                        <button class="tap-btn" data-dir="left" aria-label="Move left"><i class="fas fa-chevron-left"></i></button>
+                        <button class="tap-btn" data-dir="down" aria-label="Move down"><i class="fas fa-chevron-down"></i></button>
+                        <button class="tap-btn" data-dir="right" aria-label="Move right"><i class="fas fa-chevron-right"></i></button>
+                    </div>
+                </div>
+                <p class="pg-hint"><i class="fas fa-gamepad"></i> Arrow keys / WASD to move, Space to pause, or use the pad on touch.</p>
+            </div>
+        </section>
+    </main>
+
+    <!-- Footer -->
+    <footer class="footer">
+        <div class="container">
+            <div class="footer-content">
+                <div>
+                    <p class="footer-brand">Pratik Devkota<span>_</span></p>
+                    <div class="footer-about">
+                        <p>Full-Stack Developer creating efficient, scalable, and user-friendly applications.</p>
+                    </div>
+                    <div class="social-links">
+                        <a href="https://github.com/Pratik-1-11" target="_blank" rel="noopener noreferrer"
+                            aria-label="GitHub" title="GitHub">
+                            <svg viewBox="0 0 24 24" aria-hidden="true">
+                                <path d="M12 .5C5.65.5.5 5.65.5 12c0 5.08 3.29 9.39 7.86 10.91.58.11.79-.25.79-.55v-2.17c-3.2.7-3.87-1.36-3.87-1.36-.53-1.32-1.28-1.68-1.28-1.68-1.05-.72.08-.7.08-.7 1.16.08 1.77 1.19 1.77 1.19 1.03 1.77 2.7 1.26 3.36.96.1-.75.4-1.26.73-1.29 2.56-.29 5.25-1.28 5.25-5.7 0-1.26.45-2.29 1.19-3.1-.12-.29-.52-1.46.11-3.05 0 0 .97-.31 3.18 1.18a11.1 11.1 0 0 1 5.79 0c2.21-1.49 3.18-1.18 3.18-1.18.63 1.59.23 2.76.11 3.05.74.81 1.19 1.84 1.19 3.1 0 4.43-2.7 5.41-5.27 5.69.41.36.78 1.06.78 2.14v3.17c0 .3.21.66.8.55A11.51 11.51 0 0 0 23.5 12C23.5 5.65 18.35.5 12 .5z"/>
+                            </svg>
+                        </a>
+                        <a href="https://www.linkedin.com/in/pratik-devkota-09a559364/" target="_blank"
+                            rel="noopener noreferrer" aria-label="LinkedIn" title="LinkedIn">
+                            <svg viewBox="0 0 24 24" aria-hidden="true">
+                                <path d="M20.45 20.45h-3.55v-5.57c0-1.33-.03-3.04-1.85-3.04-1.86 0-2.14 1.45-2.14 2.94v5.67H9.35V9h3.41v1.56h.05c.48-.9 1.64-1.85 3.37-1.85 3.6 0 4.27 2.37 4.27 5.46v6.28zM5.34 7.43a2.06 2.06 0 1 1 0-4.12 2.06 2.06 0 0 1 0 4.12zM7.12 20.45H3.56V9h3.56v11.45z"/>
+                            </svg>
+                        </a>
+                        <a href="mailto:pratikdevkota05@gmail.com" aria-label="Email" title="Email">
+                            <svg viewBox="0 0 24 24" aria-hidden="true">
+                                <path d="M12 2 2 8v12a2 2 0 0 0 2 2h16a2 2 0 0 0 2-2V8l-10-6zm8 6.36-8 4.36-8-4.36V5l8 4.36L20 5v3.36z"/>
+                            </svg>
+                        </a>
+                    </div>
+                </div>
+
+                <div>
+                    <h3 class="footer-heading">Quick Links</h3>
+                    <ul class="footer-links">
+                        <li><a href="index.html#home">Home</a></li>
+                        <li><a href="index.html#about">About</a></li>
+                        <li><a href="index.html#projects">Projects</a></li>
+                        <li><a href="playground.html">Playground</a></li>
+                        <li><a href="index.html#contact">Contact</a></li>
+                    </ul>
+                </div>
+
+                <div>
+                    <h3 class="footer-heading">Get In Touch</h3>
+                    <ul class="footer-links">
+                        <li><a href="mailto:pratikdevkota05@gmail.com">Email me</a></li>
+                        <li><a href="https://github.com/Pratik-1-11" target="_blank"
+                                rel="noopener noreferrer">GitHub</a></li>
+                        <li><a href="https://www.linkedin.com/in/pratik-devkota-09a559364/" target="_blank"
+                                rel="noopener noreferrer">LinkedIn</a></li>
+                    </ul>
+                </div>
+            </div>
+
+            <div class="footer-bottom">
+                <div class="footer-bottom-inner">
+                    <p class="footer-legal">&copy; 2026 Pratik Devkota. All rights reserved.</p>
+                    <p class="footer-status">status: <span class="ok">● available for work</span></p>
+                </div>
+            </div>
+        </div>
+    </footer>
+
+    <!-- Theme Toggle Button -->
+    <button class="theme-toggle" aria-label="Toggle dark mode">
+        <i class="fas fa-moon"></i>
+    </button>
+
+    <!-- Back to Top Button -->
+    <button class="back-to-top" aria-label="Back to top">
+        <i class="fas fa-arrow-up"></i>
+    </button>
+
+    <script src="js/script.js"></script>
+    <script src="js/playground.js"></script>
+</body>
+
+</html>
